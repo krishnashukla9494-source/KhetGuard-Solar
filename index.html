@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Farm Guard | College Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5ea;color:#17372c;font:16px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.top{background:#123a2e;color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.06em}.badge{border:1px solid #b9d7a4;border-radius:100px;padding:5px 12px;font-size:12px;color:#dcedcf}
+main{max-width:1180px;margin:auto;padding:28px 5% 60px}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#648347}h1{font-size:clamp(32px,5vw,58px);line-height:1.06;margin:10px 0}h2{margin:4px 0 10px;font-size:24px}p{margin:8px 0;color:#51675a}.lead{font-size:18px;max-width:580px}
+.field{min-height:245px;border-radius:26px;padding:24px;color:white;background:repeating-linear-gradient(155deg,#537e4b 0 20px,#709958 21px 40px);display:flex;flex-direction:column;justify-content:space-between}
+.field p{color:#eff8df}.field strong{font-size:26px}.fieldtag{align-self:flex-start;background:#163e30;padding:8px 12px;border-radius:8px;font-size:12px;letter-spacing:.08em}
+.notice{background:#fff4d4;border-left:4px solid #ce9c38;border-radius:10px;padding:14px 18px;margin:24px 0;color:#574c2e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid #dce7d5;border-radius:20px;padding:22px}.wide{grid-column:1/-1}
+.status{background:#edf5e9;border-radius:14px;padding:16px;margin:16px 0}.status strong{display:block;font-size:21px}.alert{background:#fff0e5;color:#7a3923}
+.row,.chips{display:flex;gap:10px;flex-wrap:wrap}.btn{background:#1b6846;color:white;border:0;border-radius:10px;padding:10px 16px;font-weight:700}.btn.alt{background:#e6efe3;color:#25543b}
+.chip{background:#eef5ea;border-radius:100px;padding:5px 10px;font-size:13px}.small,.foot{font-size:13px}.log{border-top:1px solid #e3ebe1;padding-top:12px;margin-top:15px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}input,select{width:100%;border:1px solid #cadac7;border-radius:9px;padding:9px;background:white;color:#17372c}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{font-size:28px;font-weight:800;color:#215f43}.foot{color:#6a7c70;margin-top:24px}
+@media(max-width:700px){.hero,.grid,.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top{padding:14px 5%}.field{min-height:190px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">AI FARM GUARD</div><span class="badge">COLLEGE DEMO | OFFLINE</span></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">A smarter view of the field</div><h1>Protect the farm.<br>Stay informed.</h1>
+<p class="lead">A phone-friendly demonstration of boundary monitoring, field information and farmer guidance.</p>
+<div class="chips"><span class="chip">01 Watch</span><span class="chip">02 Inform</span><span class="chip">03 Guide</span></div></div>
+<div class="field"><span class="fieldtag">NORTH BOUNDARY | DEMO</span><div><strong>One field, connected vision.</strong><p>Camera → AI controller → device → owner app</p></div></div>
+</section>
+<div class="notice"><strong>Simulation only.</strong> No camera or AI model is connected. No sound, wave, device command or phone notification is sent. Soil and weather values are examples, not measurements.</div>
+<section class="grid">
+<article class="card">
+<div class="eyebrow">01 / Boundary watch</div><h2>Animal event simulator</h2><p>Choose an animal and follow the planned workflow.</p>
+<label for="animal">Sample animal</label><select id="animal"><option>Cow</option><option>Buffalo</option><option>Wild boar</option><option>Deer</option></select>
+<div class="status" id="status"><strong id="state">Ready to simulate</strong><span id="detail">No event in this demo yet.</span></div>
+<div class="row"><button class="btn" id="detect">Simulate nearby animal</button><button class="btn alt" id="reset">Clear event</button></div>
+<div class="log"><strong>Owner alert preview</strong><p id="alert">No alert in this demo.</p>
+<p class="small">Preview only; nothing is sent to a phone.</p></div>
+</article>
+<article class="card">
+<div class="eyebrow">02 / Field conditions</div><h2>Soil &amp; weather</h2><p>Switch between example scenarios. These are not live readings.</p>
+<label for="sample">Demo scenario</label><select id="sample"><option value="dry">Dry day example</option><option value="wet">Rainy day example</option></select>
+<div class="status"><div class="metric" id="soil">28% sample moisture</div><p id="weather">Sample weather: clear sky</p></div>
+<p>Fertility, nutrients and soil strength are not measured here. Use a soil test or calibrated sensors for real information.</p>
+<strong>Suggested next step</strong><p id="advice">Check actual soil and local crop guidance before irrigation.</p>
+</article>
+<article class="card wide">
+<div class="eyebrow">03 / Farm profile</div><h2>Owner information</h2><p>Optional details stay in this browser only. They are not sent anywhere.</p>
+<div class="formgrid">
+<div><label for="owner">Owner name</label><input id="owner" placeholder="Enter owner name"></div>
+<div><label for="farm">Farm name</label><input id="farm" placeholder="Enter farm name"></div>
+<div><label for="crop">Main crop</label><input id="crop" placeholder="Enter crop"></div>
+</div>
+<p><button class="btn" id="save">Save on this browser</button></p><p class="small" id="saved">Profile is local to this browser.</p>
+</article>
+<article class="card wide">
+<div class="eyebrow">04 / Future concept</div><h2>From demo to field</h2>
+<p>Boundary cameras could feed a central AI controller. A compatible, validated device and a secure phone connection would be separate future work.</p>
+<p>Solar power, calibrated soil sensors and a weather feed are proposed inputs. Hardware, connectivity and safety need testing before field use.</p>
+</article>
+</section>
+<p class="small">AI FARM GUARD / College concept demonstration</p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+el("status").setAttribute("aria-live", "polite"); el("alert").setAttribute("aria-live", "polite");
+el("detect").onclick = () => { const a = el("animal").value; el("state").textContent = "Simulated event"; el("detail").textContent = a + " near the boundary (sample)."; el("alert").textContent = "Demo alert: " + a + " near the boundary. Nothing sent."; };
+el("reset").onclick = () => { el("state").textContent = "Ready to simulate"; el("detail").textContent = "No event in this demo yet."; el("alert").textContent = "No alert in this demo."; };
+el("sample").onchange = () => { const wet = el("sample").value === "wet"; el("soil").textContent = wet ? "68% sample moisture" : "28% sample moisture"; el("weather").textContent = wet ? "Sample weather: rain" : "Sample weather: clear sky"; el("advice").textContent = wet ? "Check actual drainage and local guidance before irrigation." : "Check actual soil and local crop guidance before irrigation."; };
+const fields = ["owner", "farm", "crop"];
+try { fields.forEach(id => { el(id).value = localStorage.getItem("farmGuard." + id) || ""; }); } catch (e) { el("saved").textContent = "Browser storage unavailable."; }
+el("save").onclick = () => { try { fields.forEach(id => localStorage.setItem("farmGuard." + id, el(id).value)); el("saved").textContent = "Saved on this browser."; } catch (e) { el("saved").textContent = "Could not save on this browser."; } };
+</script>
+</body>
+</html>
